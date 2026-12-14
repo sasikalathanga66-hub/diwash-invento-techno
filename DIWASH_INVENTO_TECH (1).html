@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DIWASH INVENTO TECH</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--purple:#7950b7;--deep:#4e347e;--pale:#f4efff;--line:#e4d9f5;--ink:#28213a;--muted:#756b86;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--pale);color:var(--ink);font-family:Arial,sans-serif}
+header{background:linear-gradient(120deg,#68449c,#9b78d0);color:white;padding:24px max(5%,calc((100% - 1150px)/2));display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand h1{margin:0;font-size:clamp(23px,4vw,34px);letter-spacing:1px}.brand p{margin:7px 0 0;color:#eee3ff}
+nav{display:flex;gap:8px;flex-wrap:wrap}button,.btn{border:0;border-radius:10px;padding:11px 15px;background:var(--purple);color:white;font-weight:700;cursor:pointer}
+nav button{background:#ffffff24;border:1px solid #ffffff55}button:hover,.btn:hover{filter:brightness(.94);transform:translateY(-1px)}
+button.secondary{background:#eee7fa;color:var(--deep)}button.danger{background:#a63f5d}
+main{max-width:1150px;margin:28px auto;padding:0 18px}.hero,.panel,.tile,.project-card{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 7px 25px #4930780b}
+.hero{background:linear-gradient(120deg,#fff,#eee5ff);padding:35px}.hero h2{font-size:clamp(25px,4vw,38px);margin:0 0 10px;color:var(--deep)}.muted{color:var(--muted);line-height:1.6}
+.section{margin-top:25px}.section h2{color:var(--deep)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.tile{cursor:pointer;text-align:left;min-height:135px;color:var(--ink);transition:.15s}.tile strong{display:block;font-size:18px;margin:10px 0 5px}.tile span{color:var(--muted);font-size:13px}.tile .emoji{font-size:30px}
+.hidden{display:none!important}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.between{justify-content:space-between}
+input,select,textarea{width:100%;padding:12px;border:1px solid #d8cce9;border-radius:10px;background:#fff;font:inherit;color:var(--ink);margin:6px 0 13px}
+textarea{min-height:100px;resize:vertical}label{font-weight:700;font-size:14px}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.pill{display:inline-block;background:#eee5ff;color:var(--deep);padding:6px 10px;border-radius:99px;font-size:12px;font-weight:bold}
+.project-card h3{margin:8px 0;color:var(--deep)}.project-card p{line-height:1.5}.sensor{font-size:25px;color:var(--purple)}
+.stat{background:#f7f3ff;border-radius:12px;padding:14px;min-width:130px;flex:1}.stat b{font-size:24px;color:var(--deep);display:block;margin-top:5px}
+footer{text-align:center;padding:30px;color:var(--muted)}.notice{background:#fff5d9;border:1px solid #f0dfa7;padding:12px;border-radius:10px;color:#725b20;font-size:13px}
+a{color:var(--purple)}.empty{padding:20px;text-align:center;color:var(--muted)}
+@media(max-width:650px){header{padding:20px}nav{width:100%}nav button{flex:1}main{margin-top:16px}.hero{padding:24px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><h1>DIWASH INVENTO TECH</h1><p>Imagine • Invent • Innovate</p></div>
+ <nav>
+  <button onclick="showPage('home')">Home</button>
+  <button onclick="showPage('tutorials')">Tutorials</button>
+  <button onclick="showPage('projects')">Projects</button>
+  <button onclick="showPage('dashboard')">Dashboard</button>
+  <button id="authNav" onclick="showPage('account')">Login / Register</button>
+ </nav>
+</header>
+<main>
+<section id="home" class="page">
+ <div class="hero">
+  <span class="pill">INVENTION & TECHNOLOGY PLATFORM</span>
+  <h2>Turn your powerful ideas into real inventions.</h2>
+  <p class="muted">Explore robotics, discover new inventions, learn technology and build projects together.</p>
+  <div class="row"><button onclick="showPage('projects')">Explore Projects</button><button class="secondary" onclick="showPage('tutorials')">Learn Software</button><button class="secondary" onclick="showPage('account')">Member Login</button></div>
+ </div>
+ <div class="section"><h2>Explore project worlds</h2><div class="grid">
+  <button class="tile" onclick="openCategory('Robotics')"><div class="emoji">🤖</div><strong>Robotics</strong><span>Explore robotics projects by category</span></button>
+  <button class="tile" onclick="openCategory('New Inventions')"><div class="emoji">💡</div><strong>New Inventions</strong><span>Discover creative invention ideas</span></button>
+  <button class="tile" onclick="showPage('dashboard')"><div class="emoji">📊</div><strong>Project Dashboard</strong><span>Monitor project readings and controls</span></button>
+  <button class="tile" onclick="showPage('submit')"><div class="emoji">✨</div><strong>Submit an Idea</strong><span>Share an idea with the members</span></button>
+ </div></div>
+ <div class="section"><h2>Technology learning centre</h2><div class="grid">
+  <div class="tile"><div class="emoji">🔌</div><strong>Arduino</strong><span>Microcontroller projects and tutorials</span></div>
+  <div class="tile"><div class="emoji">📡</div><strong>ESP32</strong><span>Wi-Fi, Bluetooth and IoT learning</span></div>
+  <div class="tile"><div class="emoji">🍓</div><strong>Raspberry Pi</strong><span>Mini-computer and programming lessons</span></div>
+ </div></div>
+</section>
+
+<section id="projects" class="page hidden">
+ <div class="panel"><h2>Project library</h2><p class="muted">Choose a project area, then choose one of its five categories.</p>
+ <div class="row"><button onclick="openCategory('Robotics')">🤖 Robotics</button><button onclick="openCategory('New Inventions')">💡 New Inventions</button></div>
+ <div id="categoryArea" class="section"></div><div id="projectResults" class="section"></div></div>
+</section>
+
+<section id="tutorials" class="page hidden">
+ <div class="panel"><h2>Software Learning Centre</h2><p class="muted">This section is public. Visitors can learn without logging in.</p>
+ <div class="grid">
+  <div class="project-card"><div class="emoji">🔌</div><h3>Arduino basics</h3><p>Learn boards, sensors, outputs and beginner programming.</p></div>
+  <div class="project-card"><div class="emoji">📡</div><h3>ESP32 basics</h3><p>Learn Wi-Fi, Bluetooth, sensors and connected projects.</p></div>
+  <div class="project-card"><div class="emoji">🍓</div><h3>Raspberry Pi basics</h3><p>Learn about the Raspberry Pi mini-computer and software.</p></div>
+ </div>
+ <div class="section"><h3>Uploaded tutorials</h3><div id="tutorialList" class="grid"><p class="muted">Connect Supabase to load uploaded tutorials.</p></div></div>
+ <div id="tutorialUpload" class="section hidden"><h3>Upload a software tutorial (members)</h3><label>Title</label><input id="tutorialTitle" placeholder="Tutorial title"><label>Choose PDF or document</label><input id="tutorialFile" type="file" accept=".pdf,.doc,.docx,.ppt,.pptx,.txt"><button onclick="uploadTutorial()">Upload tutorial</button></div>
+ </div>
+</section>
+
+<section id="account" class="page hidden">
+ <div class="panel"><h2>Member account</h2><p class="muted">Sign in to access the private project vault, uploads, idea submissions and member dashboard.</p>
+ <div id="authForms" class="form-grid">
+  <div><h3>Login</h3><label>Email</label><input id="loginEmail" type="email" placeholder="you@example.com"><label>Password</label><input id="loginPassword" type="password" placeholder="Password"><button onclick="login()">Login</button></div>
+  <div><h3>Create account</h3><label>Email</label><input id="signupEmail" type="email" placeholder="you@example.com"><label>Password</label><input id="signupPassword" type="password" placeholder="At least 6 characters"><button onclick="signup()">Register</button></div>
+ </div><p id="authMessage" class="muted"></p><div id="memberBox" class="hidden"><span class="pill">SIGNED IN</span><p id="memberEmail"></p><button class="danger" onclick="logout()">Logout</button></div>
+ </div>
+</section>
+
+<section id="member" class="page hidden">
+ <div class="panel"><div class="row between"><div><h2>Member workspace</h2><p class="muted">Your private project workspace.</p></div><span class="pill">MEMBERS ONLY</span></div>
+ <div class="grid">
+  <button class="tile" onclick="showPage('submit')"><div class="emoji">📤</div><strong>Upload a project</strong><span>Add project documents and files</span></button>
+  <button class="tile" onclick="showPage('dashboard')"><div class="emoji">📊</div><strong>Monitoring dashboard</strong><span>Choose sensors and view readings</span></button>
+  <button class="tile" onclick="loadMyProjects()"><div class="emoji">🗂️</div><strong>My database projects</strong><span>View projects linked to your account</span></button>
+ </div><div id="myProjects" class="section"></div></div>
+</section>
+
+<section id="submit" class="page hidden">
+ <div class="panel"><h2>Upload a project / Submit an idea</h2><p class="muted">Only registered members can submit information. Complete the fields you know.</p>
+ <div class="form-grid">
+  <div><label>Project title</label><input id="pTitle" placeholder="My smart invention"></div>
+  <div><label>Main area</label><select id="pArea"><option>Robotics</option><option>New Inventions</option></select></div>
+  <div><label>Category</label><select id="pCategory"><option>Environment</option><option>Education</option><option>Engineering</option><option>Medical</option><option>Entertainment</option></select></div>
+  <div><label>Components</label><input id="pComponents" placeholder="Arduino, ESP32, sensors..."></div>
+ </div>
+ <label>Brief description</label><textarea id="pDescription" placeholder="Explain your idea..."></textarea>
+ <label>Introduction</label><textarea id="pIntro"></textarea><label>Future developments / future ideas</label><textarea id="pFuture"></textarea>
+ <label>Applications</label><textarea id="pApplications"></textarea><label>Conclusion</label><textarea id="pConclusion"></textarea>
+ <div class="form-grid"><div><label>Code download file</label><input id="pCode" type="file"></div><div><label>Circuit diagram</label><input id="pCircuit" type="file" accept="image/*,.pdf"></div><div><label>Project document</label><input id="pDocument" type="file" accept=".pdf,.doc,.docx,.ppt,.pptx"></div></div>
+ <button onclick="saveProject()">Save project to Supabase</button><p id="submitMessage" class="muted"></p>
+ </div>
+</section>
+
+<section id="dashboard" class="page hidden">
+ <div class="panel"><h2>Smart Project Monitoring Dashboard</h2><p class="muted">Choose a project category and the sensor or system you want to monitor.</p>
+ <div class="form-grid"><div><label>Project category</label><select id="dCategory"><option>Environment</option><option>Engineering</option><option>Medical</option><option>Education</option><option>Entertainment</option></select></div>
+ <div><label>Monitoring system</label><select id="dSensor"><option>Humidity</option><option>Flame</option><option>Irrigation</option><option>Gas</option><option>Vibration</option><option>Temperature</option><option>Water level</option><option>Custom</option></select></div></div>
+ <label>Custom monitoring name (optional)</label><input id="customSensor" placeholder="Type your own sensor or system">
+ <button onclick="addMonitor()">Add to dashboard</button>
+ <div id="monitorGrid" class="grid section"></div>
+ <div class="notice section">Demo mode: readings shown here are sample values. Real sensor readings and device controls need a secure connection to your ESP32/Arduino backend (for example, an authenticated API or MQTT service). Do not connect mains electricity or dangerous equipment directly to a webpage.</div>
+ </div>
+</section>
+</main>
+<footer>DIWASH INVENTO TECH • Imagine • Invent • Innovate</footer>
+
+<script>
+/* 1. Create a Supabase project.
+   2. Replace the two values below with your Project URL and anon/public key.
+   Never put a service_role key in this file. */
+const SUPABASE_URL = "PASTE_YOUR_SUPABASE_PROJECT_URL";
+const SUPABASE_ANON_KEY = "PASTE_YOUR_SUPABASE_ANON_KEY";
+let db = null, currentUser = null;
+if (window.supabase && SUPABASE_URL.startsWith("https://") && !SUPABASE_ANON_KEY.startsWith("PASTE_")) {
+  db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  db.auth.getSession().then(({data}) => setUser(data.session?.user || null));
+  db.auth.onAuthStateChange((_event, session) => setUser(session?.user || null));
+}
+const categories = ["Environment","Education","Engineering","Medical","Entertainment"];
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
+ const target=document.getElementById(id); if(target) target.classList.remove("hidden");
+ if(id==="member" && !currentUser) id="account";
+ if(id==="member" && currentUser) loadMyProjects();
+ if(id==="tutorials") loadTutorials();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function openCategory(area){
+ showPage("projects");
+ document.getElementById("categoryArea").innerHTML=`<h3>${area}: choose a category</h3><div class="grid">${categories.map(c=>`<button class="tile" onclick="loadCategory('${area}','${c}')"><div class="emoji">🧩</div><strong>${c}</strong><span>Explore ${c.toLowerCase()} ${area.toLowerCase()} projects</span></button>`).join("")}</div>`;
+ document.getElementById("projectResults").innerHTML="";
+}
+async function loadCategory(area,category){
+ const out=document.getElementById("projectResults");
+ out.innerHTML=`<h3>${area} / ${category}</h3>`;
+ if(!db){out.innerHTML+=`<p class="muted">Connect Supabase to load saved projects. Members can upload projects after setup.</p>`;return;}
+ const {data,error}=await db.from("projects").select("id,title,area,category,description,components,created_at").eq("area",area).eq("category",category).eq("is_public",true).order("created_at",{ascending:false});
+ if(error){out.innerHTML+="<p class='muted'>Could not load projects. Check your Supabase table and access policies.</p>";return;}
+ if(!data.length){out.innerHTML+="<p class='empty'>No public projects in this category yet.</p>";return;}
+ data.forEach(p=>out.innerHTML+=`<article class="project-card"><span class="pill">${escapeHTML(p.area)} • ${escapeHTML(p.category)}</span><h3>${escapeHTML(p.title)}</h3><p>${escapeHTML(p.description||"")}</p><small>${escapeHTML(p.components||"")}</small></article>`);
+}
+function setUser(user){
+ currentUser=user;
+ document.getElementById("authNav").textContent=user?"My Workspace":"Login / Register";
+ document.getElementById("authForms").classList.toggle("hidden",!!user);
+ document.getElementById("memberBox").classList.toggle("hidden",!user);
+ document.getElementById("memberEmail").textContent=user?.email||"";
+ document.getElementById("tutorialUpload").classList.toggle("hidden",!user);
+}
+function requireLogin(){if(!currentUser){showPage("account");document.getElementById("authMessage").textContent="Please log in to use this members-only feature.";return false;}return true;}
+async function signup(){
+ if(!db)return setupMessage(); const email=document.getElementById("signupEmail").value.trim(),password=document.getElementById("signupPassword").value;
+ const {error}=await db.auth.signUp({email,password});document.getElementById("authMessage").textContent=error?error.message:"Registration submitted. Check your email if confirmation is enabled.";
+}
+async function login(){
+ if(!db)return setupMessage();const email=document.getElementById("loginEmail").value.trim(),password=document.getElementById("loginPassword").value;
+ const {error}=await db.auth.signInWithPassword({email,password});document.getElementById("authMessage").textContent=error?error.message:"Login successful.";
+}
+async function logout(){if(db)await db.auth.signOut();showPage("home");}
+function setupMessage(){document.getElementById("authMessage").textContent="First add your Supabase Project URL and anon key in the settings section of this HTML file.";}
+async function uploadFile(bucket,file,userId){
+ if(!file)return null;const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,"_"),path=`${userId}/${Date.now()}_${safe}`;
+ const {error}=await db.storage.from(bucket).upload(path,file,{upsert:false});
+ if(error)throw error;const {data}=db.storage.from(bucket).getPublicUrl(path);return {path,url:data.publicUrl};
+}
+async function saveProject(){
+ if(!requireLogin())return;if(!db)return setupMessage();
+ const msg=document.getElementById("submitMessage");msg.textContent="Saving...";
+ try{
+  const code=await uploadFile("project-files",document.getElementById("pCode").files[0],currentUser.id);
+  const circuit=await uploadFile("project-files",document.getElementById("pCircuit").files[0],currentUser.id);
+  const doc=await uploadFile("project-files",document.getElementById("pDocument").files[0],currentUser.id);
+  const row={user_id:currentUser.id,title:val("pTitle"),area:val("pArea"),category:val("pCategory"),components:val("pComponents"),description:val("pDescription"),introduction:val("pIntro"),future:val("pFuture"),applications:val("pApplications"),conclusion:val("pConclusion"),code_file:code?.path||null,circuit_file:circuit?.path||null,document_file:doc?.path||null,is_public:false};
+  if(!row.title)throw new Error("Please enter a project title.");
+  const {error}=await db.from("projects").insert(row);if(error)throw error;
+  msg.textContent="Project saved in your private database.";loadMyProjects();
+ }catch(e){msg.textContent="Upload error: "+e.message;}
+}
+function val(id){return document.getElementById(id).value.trim();}
+async function loadMyProjects(){
+ if(!requireLogin()||!db)return;const out=document.getElementById("myProjects");out.innerHTML="<p>Loading your projects...</p>";
+ const {data,error}=await db.from("projects").select("id,title,area,category,description,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false});
+ if(error){out.textContent="Could not load projects: "+error.message;return;}
+ out.innerHTML="<h3>Your saved projects</h3>";
+ if(!data.length){out.innerHTML+="<p class='muted'>You have not uploaded a project yet.</p>";return;}
+ data.forEach(p=>out.innerHTML+=`<article class="project-card"><span class="pill">${escapeHTML(p.area)} • ${escapeHTML(p.category)}</span><h3>${escapeHTML(p.title)}</h3><p>${escapeHTML(p.description||"")}</p></article>`);
+}
+async function uploadTutorial(){
+ if(!requireLogin()||!db)return;const file=document.getElementById("tutorialFile").files[0],title=val("tutorialTitle");
+ if(!file||!title){alert("Enter a title and choose a file.");return;}
+ try{const stored=await uploadFile("tutorial-files",file,currentUser.id);const {error}=await db.from("tutorials").insert({user_id:currentUser.id,title,file_path:stored.path});if(error)throw error;alert("Tutorial uploaded.");loadTutorials();}
+ catch(e){alert("Upload error: "+e.message);}
+}
+async function loadTutorials(){
+ const out=document.getElementById("tutorialList");if(!db){out.innerHTML="<p class='muted'>Connect Supabase to display uploaded tutorial files.</p>";return;}
+ const {data,error}=await db.from("tutorials").select("title,file_path,created_at").order("created_at",{ascending:false});
+ if(error){out.innerHTML="<p class='muted'>Tutorial list is not available yet. Check your Supabase setup.</p>";return;}
+ out.innerHTML=data.length?"":"<p class='muted'>No tutorials uploaded yet.</p>";
+ data.forEach(t=>{const {data:urlData}=db.storage.from("tutorial-files").getPublicUrl(t.file_path);out.innerHTML+=`<article class="project-card"><h3>${escapeHTML(t.title)}</h3><a href="${urlData.publicUrl}" target="_blank" rel="noopener">Open tutorial file</a></article>`;});
+}
+let monitors=[];
+function addMonitor(){
+ if(!requireLogin())return;
+ const category=val("dCategory"),chosen=val("dSensor"),name=chosen==="Custom"?val("customSensor"):chosen;
+ if(!name){alert("Type a monitoring name.");return;}
+ monitors.push({category,name,value:demoValue(name)});
+ renderMonitors();
+}
+function demoValue(name){if(/humidity/i.test(name))return "58 %";if(/flame/i.test(name))return "No flame detected";if(/irrigation/i.test(name))return "Standby";if(/gas/i.test(name))return "Normal (demo)";if(/vibration/i.test(name))return "Low (demo)";if(/temperature/i.test(name))return "28 °C";if(/water/i.test(name))return "65 %";return "Waiting for data";}
+function renderMonitors(){
+ const grid=document.getElementById("monitorGrid");grid.innerHTML="";
+ monitors.forEach((m,i)=>grid.innerHTML+=`<article class="project-card"><span class="pill">${escapeHTML(m.category)}</span><div class="sensor">◉</div><h3>${escapeHTML(m.name)}</h3><p class="muted">Current display</p><h2>${escapeHTML(m.value)}</h2><button class="secondary" onclick="removeMonitor(${i})">Remove</button></article>`);
+}
+function removeMonitor(i){monitors.splice(i,1);renderMonitors();}
+function escapeHTML(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+</script>
+</body>
+</html>
